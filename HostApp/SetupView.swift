@@ -50,7 +50,7 @@ struct SetupView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle("OpenCode Watch")
+            .navigationTitle("WristPilot")
         }
     }
 }

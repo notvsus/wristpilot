@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct OpenCodeWatchWatchApp: App {
+struct WristPilotWatchApp: App {
     @StateObject private var store = WatchStore()
     @StateObject private var link = WatchLink()
 

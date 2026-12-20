@@ -61,7 +61,7 @@ struct WatchRootView: View {
                     }
                 }
             }
-            .navigationTitle("OpenCode")
+            .navigationTitle("WristPilot")
             .sheet(isPresented: $showSettings) {
                 WatchSettingsView()
             }

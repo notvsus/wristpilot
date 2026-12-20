@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct OpenCodeWatchHostApp: App {
+struct WristPilotHostApp: App {
     @StateObject private var model = HostModel()
 
     var body: some Scene {

@@ -39,7 +39,7 @@ struct ServerConfig: Codable, Equatable {
 }
 
 enum ConfigStore {
-    private static let service = "com.notvsus.opencodewatch.config"
+    private static let service = "com.notvsus.wristpilot.config"
     private static let account = "server"
 
     static func load() -> ServerConfig? {

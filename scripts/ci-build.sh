@@ -15,18 +15,18 @@ mkdir -p build
 
 set -o pipefail
 xcodebuild \
-  -project OpenCodeWatch.xcodeproj \
-  -scheme OpenCodeWatchHost \
+  -project WristPilot.xcodeproj \
+  -scheme WristPilotHost \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath build/OpenCodeWatch.xcarchive \
+  -archivePath build/WristPilot.xcarchive \
   archive \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY="" \
   DEVELOPMENT_TEAM="" 2>&1 | tail -n 120
 
-APP="build/OpenCodeWatch.xcarchive/Products/Applications/OpenCodeWatchHost.app"
+APP="build/WristPilot.xcarchive/Products/Applications/WristPilotHost.app"
 if [ ! -d "$APP" ]; then
   echo "Missing host app at $APP" >&2
   exit 1
@@ -39,8 +39,8 @@ fi
 
 mkdir -p build/Payload
 cp -R "$APP" build/Payload/
-(cd build && zip -qry OpenCodeWatch.ipa Payload)
+(cd build && zip -qry WristPilot.ipa Payload)
 
 echo "IPA contents:"
-unzip -l build/OpenCodeWatch.ipa | grep -E 'Payload/[^/]+\.app/Info\.plist|Payload/[^/]+\.app/Watch/[^/]+\.app/Info\.plist' || true
-ls -lh build/OpenCodeWatch.ipa
+unzip -l build/WristPilot.ipa | grep -E 'Payload/[^/]+\.app/Info\.plist|Payload/[^/]+\.app/Watch/[^/]+\.app/Info\.plist' || true
+ls -lh build/WristPilot.ipa

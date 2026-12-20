@@ -8,7 +8,7 @@ struct WatchSetupView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
-                Text("OpenCode Watch")
+                Text("WristPilot")
                     .font(.headline)
                 Text("Open the iPhone app once to sync server settings, or enter them here.")
                     .font(.caption2)

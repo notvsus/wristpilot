@@ -1,5 +1,8 @@
 build/
 dist/
+dist-public/
+__pycache__/
+*.pyc
 *.xcodeproj/
 HostApp/Info.plist
 WatchApp/Info.plist
