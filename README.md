@@ -1,5 +1,9 @@
 # OpenCode Watch
 
+[![Build IPA](https://github.com/notvsus/opencode-watch/actions/workflows/build.yml/badge.svg)](https://github.com/notvsus/opencode-watch/actions/workflows/build.yml)
+
+[Download the IPA from GitHub Releases](https://github.com/notvsus/opencode-watch/releases/latest)
+
 A native Apple Watch client for [OpenCode](https://opencode.ai) sessions running on your own computer or server. Built for sideloading: it ships as an unsigned iPhone host + Watch app IPA that [WatchBridge](https://github.com/AdminZachary/WatchBridge) can sign and install from Linux without Xcode.
 
 ## What it does
@@ -23,7 +27,7 @@ A native Apple Watch client for [OpenCode](https://opencode.ai) sessions running
 
 LiveContainer cannot host a Watch extension, so install this IPA natively with WatchBridge instead. It takes one sideload slot, and WatchBridge can renew it before the 7-day free-profile expiry.
 
-1. Download the latest `OpenCodeWatch.ipa` from the repository releases.
+1. Download the latest `OpenCodeWatch.ipa` from [GitHub Releases](https://github.com/notvsus/opencode-watch/releases/latest).
 2. Install WatchBridge for Fedora:
 
    ```sh
