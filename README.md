@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/assets/banner.png" alt="WristPilot — your OpenCode agent, on your wrist" width="100%" />
 
-  **Native Apple Watch control for your self-hosted OpenCode agent.**
+  **Native Apple Watch control for OpenCode.**
 
   [![Build IPA](https://github.com/notvsus/wristpilot/actions/workflows/build.yml/badge.svg)](https://github.com/notvsus/wristpilot/actions/workflows/build.yml)
   [![Latest release](https://img.shields.io/github/v/release/notvsus/wristpilot?display_name=tag)](https://github.com/notvsus/wristpilot/releases/latest)
@@ -14,22 +14,18 @@
   **[Download the IPA](https://github.com/notvsus/wristpilot/releases/latest) · [Install guide](docs/INSTALL.md) · [Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)**
 </div>
 
-## Why WristPilot?
+## What it does
 
-The official OpenCode iPhone app is great, but it has no watchOS app. WristPilot puts the work that interrupts you most — permission approvals and quick instructions — directly on your Apple Watch.
+The official OpenCode iPhone app does not include a watchOS app. WristPilot is a native SwiftUI client for OpenCode V2 that lets you review sessions, answer permission requests, and send prompts from an Apple Watch. It works with OpenCode running on your own Linux machine, Mac, or server.
 
-It is a small, native SwiftUI app built for people who run OpenCode on their own Linux machine, Mac, or server and want to steer it without pulling out a phone or walking back to a desk.
-
-## What you can do
-
-| | Feature | Details |
-|---|---|---|
-| ✅ | **Approve from your wrist** | Review the session, action, and resources, then choose **Allow once**, **Always allow**, or **Deny**. |
-| 🟢 | **See live session state** | Recent sessions, running/idle status, and pending approval counts in one list. |
-| 💬 | **Send the next instruction** | Dictate or type a prompt into any session from the Watch. |
-| 🔐 | **Keep credentials on-device** | Server URL and password live in Keychain and sync to the Watch over WatchConnectivity. |
-| 🔁 | **Stay current** | Polls every 8 seconds while open, with pull-to-refresh when you want it now. |
-| 📦 | **Sideload without a Mac** | Download an unsigned IPA built on public GitHub Actions and install it with WatchBridge. |
+| Feature | Details |
+|---|---|
+| **Approvals** | Review the session, action, and resources, then choose **Allow once**, **Always allow**, or **Deny**. |
+| **Sessions** | See recent sessions, running/idle status, and pending approval counts. |
+| **Prompts** | Dictate or type a message into a session from the Watch. |
+| **Credential sync** | Store the server URL and password in Keychain and sync them to the Watch over WatchConnectivity. |
+| **Refresh** | Poll every 8 seconds while open, or pull to refresh. |
+| **Sideloading** | Download an unsigned IPA built on public GitHub Actions and install it with WatchBridge. No Mac is required. |
 
 <div align="center">
   <img src="docs/assets/ui-preview.png" alt="Illustrative WristPilot UI: sessions, approval, and prompt screens" width="100%" />
@@ -42,7 +38,7 @@ It is a small, native SwiftUI app built for people who run OpenCode on their own
 3. **Open WristPilot on the iPhone**, enter your OpenCode server URL and Basic-auth password, then tap **Test & Save**.
 4. **Open WristPilot on the Watch.** Pending approvals and recent sessions should appear.
 
-**Requirements:** iOS 16+, watchOS 9+, OpenCode V2, and an Apple ID for sideloading. Full details, Fedora dependencies, and troubleshooting are in the [installation guide](docs/INSTALL.md).
+**Requirements:** iOS 16+, watchOS 9+, OpenCode V2, and an Apple ID for sideloading. Fedora dependencies and troubleshooting are in the [installation guide](docs/INSTALL.md).
 
 > **LiveContainer note:** LiveContainer does not support app extensions or Watch companions. Install this IPA natively with WatchBridge instead. A free Apple ID profile expires after 7 days; WatchBridge can renew it.
 
@@ -60,7 +56,7 @@ flowchart LR
     Server --> Agent
 ```
 
-The Watch talks directly to your OpenCode server; the iPhone app is only the setup companion. Use an HTTPS OpenTunnel URL or a trusted Tailscale/local address. There is no account, analytics, tracking, or third-party relay in WristPilot itself.
+The Watch talks directly to your OpenCode server. The iPhone app only syncs settings. Use an HTTPS OpenTunnel URL or a trusted Tailscale/local address. WristPilot has no account, analytics, tracking, or third-party relay.
 
 See [Architecture](docs/ARCHITECTURE.md) for the API surface and data flow, and [Security](SECURITY.md) for credential handling and reporting.
 
@@ -86,7 +82,7 @@ The script generates the project, archives the app, verifies the embedded Watch 
 | `HostApp/` | iPhone setup and WatchConnectivity companion |
 | `WatchApp/` | Native watchOS sessions, approvals, and prompt UI |
 | `project.yml` | XcodeGen project definition |
-| `scripts/ci-build.sh` | Reproducible archive + IPA packaging |
+| `scripts/ci-build.sh` | Archive and IPA packaging |
 | `scripts/generate_assets.py` | Source for the README artwork |
 | `docs/` | Install guide, architecture, artwork |
 | `.github/` | CI, issue forms, PR template, Dependabot |

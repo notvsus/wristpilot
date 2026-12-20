@@ -4,6 +4,9 @@ All notable changes to WristPilot are documented here. The project follows seman
 
 ## Unreleased
 
+- Simplified the banner to the logo, title, and tagline.
+- Clarified the README and documentation wording.
+
 ## 0.2.0 — 2026-12-21
 
 - Renamed the project and app to **WristPilot**.

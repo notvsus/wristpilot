@@ -65,53 +65,21 @@ def background(size):
         gd.line((0, y, w, y), fill=(148, 163, 184, 10), width=1)
     return Image.alpha_composite(img, grid)
 
-def watch(draw, x, y, scale=1.0, title="WristPilot", session="Refactor provider sync"):
-    def b(coords):
-        return tuple(int(v * scale) for v in coords)
-    # straps and shadow
-    rounded(draw, (x+120*scale, y-80*scale, x+330*scale, y+110*scale), int(58*scale), "#1f2937")
-    rounded(draw, (x+120*scale, y+500*scale, x+330*scale, y+690*scale), int(58*scale), "#1f2937")
-    rounded(draw, (x-14*scale, y-10*scale, x+464*scale, y+604*scale), int(92*scale), "#020617")
-    rounded(draw, (x, y, x+450*scale, y+590*scale), int(86*scale), "#334155", "#64748b", max(1, int(3*scale)))
-    rounded(draw, (x+15*scale, y+15*scale, x+435*scale, y+575*scale), int(72*scale), "#020617", "#0f172a", max(1, int(4*scale)))
-    # crown
-    rounded(draw, (x+446*scale, y+160*scale, x+466*scale, y+260*scale), int(8*scale), "#475569")
-    sx, sy = x+38*scale, y+38*scale
-    sw = 374*scale
-    draw.text((sx, sy), title, font=font("bold", int(30*scale)), fill="#f8fafc")
-    draw.text((sx, sy+46*scale), "1 waiting", font=font("regular", int(23*scale)), fill="#f59e0b")
-    cy = sy + 92*scale
-    rounded(draw, (sx, cy, sx+sw, cy+205*scale), int(20*scale), "#111827", "#334155", max(1, int(2*scale)))
-    draw.text((sx+18*scale, cy+18*scale), session, font=font("bold", int(23*scale)), fill="#e2e8f0")
-    draw.text((sx+18*scale, cy+58*scale), "shell", font=font("regular", int(21*scale)), fill="#f59e0b")
-    draw.text((sx+18*scale, cy+96*scale), "git status", font=font("mono", int(22*scale)), fill="#94a3b8")
-    buttons = [("Allow once", "#166534"), ("Always", "#1e293b"), ("Deny", "#7f1d1d")]
-    by = cy + 226*scale
-    for label, color in buttons:
-        rounded(draw, (sx, by, sx+sw, by+55*scale), int(18*scale), color)
-        tw = draw.textlength(label, font=font("bold", int(22*scale)))
-        draw.text((sx+(sw-tw)/2, by+13*scale), label, font=font("bold", int(22*scale)), fill="#f8fafc")
-        by += 67*scale
-
 def make_banner():
     img = background((1600, 800))
     d = ImageDraw.Draw(img)
-    # app mark
-    rounded(d, (100, 96, 250, 246), 34, "#0f2b25", "#34d399", 3)
-    d.text((127, 126), ">_", font=font("mono", 62), fill="#a7f3d0")
-    d.text((292, 110), "WRISTPILOT", font=font("bold", 38), fill="#6ee7b7")
-    d.text((96, 274), "WristPilot", font=font("bold", 116), fill="#f8fafc")
-    d.text((102, 422), "Your OpenCode agent, on your wrist.", font=font("regular", 43), fill="#cbd5e1")
-    chips = [("Approve permissions", "#34d399"), ("Steer sessions", "#fbbf24"), ("Native watchOS", "#93c5fd")]
-    x = 102
-    for label, color in chips:
-        tw = d.textlength(label, font=font("bold", 27))
-        rounded(d, (x, 520, x+tw+54, 576), 28, "#111c33", color, 2)
-        d.text((x+27, 534), label, font=font("bold", 27), fill="#e2e8f0")
-        x += tw + 74
-    rounded(d, (102, 638, 765, 706), 16, "#07111f", "#1e3a34", 2)
-    d.text((128, 655), "$ opencode  →  approved on Watch", font=font("mono", 27), fill="#6ee7b7")
-    watch(d, 1060, 104, 0.86)
+    title = "WristPilot"
+    title_font = font("bold", 124)
+    title_width = d.textlength(title, font=title_font)
+    group_width = 150 + 48 + title_width
+    x = (1600 - group_width) / 2
+    rounded(d, (x, 258, x+150, 408), 34, "#0f2b25", "#34d399", 3)
+    d.text((x+33, 294), ">_", font=font("mono", 66), fill="#a7f3d0")
+    d.text((x+198, 254), title, font=title_font, fill="#f8fafc")
+    subtitle = "Your OpenCode agent, on your wrist."
+    subtitle_font = font("regular", 45)
+    subtitle_width = d.textlength(subtitle, font=subtitle_font)
+    d.text(((1600-subtitle_width)/2, 486), subtitle, font=subtitle_font, fill="#cbd5e1")
     img.convert("RGB").save(OUT / "banner.png", quality=95)
 
 def panel(d, x, title, subtitle, kind):

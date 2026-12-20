@@ -43,13 +43,13 @@ All calls use HTTP Basic auth with username `opencode` and the configured server
 
 ## Refresh and concurrency
 
-`WatchStore` is a `@MainActor` observable object. It fetches the recent session list, then fetches pending permissions concurrently with a task group. A single refresh guard prevents overlapping polls. The root view refreshes every eight seconds while active and on pull-to-refresh.
+`WatchStore` is a `@MainActor` observable object. It fetches the recent session list, then fetches pending permissions concurrently with a task group. A refresh guard prevents overlapping polls. The root view refreshes every eight seconds while active and on pull-to-refresh.
 
-The Watch app does not maintain a background socket and does not receive APNs. Background alerts remain the responsibility of the official OpenCode iPhone app mirrored to the Watch.
+The Watch app does not maintain a background socket and does not receive APNs. For background alerts, use the official OpenCode iPhone app mirrored to the Watch.
 
 ## Network and transport security
 
-- HTTPS OpenTunnel is the recommended remote path.
+- Use HTTPS OpenTunnel for remote access.
 - Tailscale/local HTTP is supported for trusted networks, so both targets currently allow arbitrary App Transport Security loads.
 - Credentials are only used for the configured OpenCode server and are stored on-device in Keychain.
 - No session content, server URL, or credentials are included in the repository or CI artifacts.

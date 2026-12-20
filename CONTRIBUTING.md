@@ -1,6 +1,6 @@
 # Contributing to WristPilot
 
-Thanks for helping improve WristPilot. Small, focused changes are easiest to review.
+Small, focused changes are easiest to review.
 
 ## Development setup
 

@@ -1,6 +1,6 @@
 # Installing WristPilot
 
-WristPilot is distributed as an **unsigned** iPhone + Watch companion IPA. WatchBridge signs it with your Apple ID, installs the iPhone host, provisions the paired Watch, and pushes the Watch app.
+WristPilot ships as an **unsigned** IPA containing an iPhone host and Watch app. WatchBridge signs it with your Apple ID, installs the iPhone host, provisions the paired Watch, and installs the Watch app.
 
 ## Requirements
 
@@ -13,7 +13,7 @@ WristPilot is distributed as an **unsigned** iPhone + Watch companion IPA. Watch
 
 ## 1. Download the IPA
 
-Get [`WristPilot.ipa`](https://github.com/notvsus/wristpilot/releases/latest) from GitHub Releases. Keep it somewhere easy to select in WatchBridge.
+Get [`WristPilot.ipa`](https://github.com/notvsus/wristpilot/releases/latest) from GitHub Releases.
 
 ## 2. Install WatchBridge on Fedora
 
