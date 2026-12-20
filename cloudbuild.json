@@ -1,0 +1,8 @@
+{
+  "build": [
+    "bash scripts/ci-build.sh"
+  ],
+  "artifacts": [
+    "build/OpenCodeWatch.ipa"
+  ]
+}

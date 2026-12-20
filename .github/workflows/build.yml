@@ -1,0 +1,21 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned IPA
+        run: bash scripts/ci-build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenCodeWatch-ipa
+          path: build/OpenCodeWatch.ipa
+          if-no-files-found: error

@@ -1,0 +1,9 @@
+build/
+dist/
+*.xcodeproj/
+HostApp/Info.plist
+WatchApp/Info.plist
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
